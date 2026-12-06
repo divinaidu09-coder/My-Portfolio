@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #080810;
+  --bg-navy: #0d1020;
+  --accent-royal-purple: #7c3aed;
+  --accent-neon-violet: #a855f7;
+  --accent-electric-blue: #3b82f6;
+  --accent-cyan: #22d3ee;
+  --text-primary: #ffffff;
+  --text-secondary: #b4b9d4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Poppins", sans-serif;
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  .font-mono-tech {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ai-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(124, 58, 237, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 16, 32, 0.82) 0%,
+    rgba(8, 8, 16, 0.72) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  box-shadow:
+    0 20px 45px -24px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  transition:
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow:
+    0 24px 52px -22px rgba(124, 58, 237, 0.38),
+    0 0 28px -10px rgba(34, 211, 238, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+.animated-border-wrap {
+  position: relative;
+  border-radius: 1.05rem;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    rgba(124, 58, 237, 0.55),
+    rgba(59, 130, 246, 0.45),
+    rgba(34, 211, 238, 0.45),
+    rgba(168, 85, 247, 0.55)
+  );
+  background-size: 240% 240%;
+  animation: gradientBorderFlow 6s ease infinite;
+}
+
+.purple-glow-btn {
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 48%, #3b82f6 100%);
+  box-shadow:
+    0 12px 32px -10px rgba(124, 58, 237, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.26);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.purple-glow-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.09);
+  box-shadow:
+    0 16px 38px -8px rgba(168, 85, 247, 0.8),
+    0 0 24px -6px rgba(34, 211, 238, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34);
+}
+
+.purple-glow-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes gradientBorderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatLabel {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes neuralPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 22s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitReverse 16s linear infinite;
+}
+
+.animate-float-slow {
+  animation: floatLabel 4.5s ease-in-out infinite;
+}
+
+.animate-neural-pulse {
+  animation: neuralPulse 4.5s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080810;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.42);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animated-border-wrap,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-float-slow,
+  .animate-neural-pulse {
+    animation: none !important;
+  }
+}
